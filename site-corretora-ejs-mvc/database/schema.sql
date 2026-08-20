@@ -1,0 +1,60 @@
+CREATE TABLE IF NOT EXISTS configuracao_site (
+    id SMALLINT PRIMARY KEY DEFAULT 1 CHECK (id = 1),
+    nome_profissional VARCHAR(120) NOT NULL,
+    creci VARCHAR(30) NOT NULL,
+    cnai VARCHAR(30) NOT NULL,
+    whatsapp VARCHAR(20),
+    email VARCHAR(160),
+    regiao_atuacao VARCHAR(120) NOT NULL DEFAULT 'Mato Grosso do Sul',
+    atualizado_em TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS imoveis (
+    id BIGSERIAL PRIMARY KEY,
+    codigo VARCHAR(30) NOT NULL UNIQUE,
+    finalidade VARCHAR(20) NOT NULL CHECK (finalidade IN ('venda', 'aluguel')),
+    tipo VARCHAR(60) NOT NULL,
+    titulo VARCHAR(180) NOT NULL,
+    localizacao VARCHAR(180) NOT NULL,
+    preco_texto VARCHAR(80) NOT NULL,
+    quartos INTEGER NOT NULL DEFAULT 0 CHECK (quartos >= 0),
+    banheiros INTEGER NOT NULL DEFAULT 0 CHECK (banheiros >= 0),
+    vagas INTEGER NOT NULL DEFAULT 0 CHECK (vagas >= 0),
+    area_texto VARCHAR(50) NOT NULL,
+    imagem VARCHAR(255) NOT NULL DEFAULT '/images/imoveis-demo.jpg',
+    imagem_posicao VARCHAR(40) NOT NULL DEFAULT 'center center',
+    demonstracao BOOLEAN NOT NULL DEFAULT FALSE,
+    destaque BOOLEAN NOT NULL DEFAULT FALSE,
+    ordem INTEGER NOT NULL DEFAULT 0,
+    ativo BOOLEAN NOT NULL DEFAULT TRUE,
+    criado_em TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    atualizado_em TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS imovel_caracteristicas (
+    id BIGSERIAL PRIMARY KEY,
+    imovel_id BIGINT NOT NULL REFERENCES imoveis(id) ON DELETE CASCADE,
+    nome VARCHAR(100) NOT NULL,
+    ordem INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS leads (
+    id BIGSERIAL PRIMARY KEY,
+    tipo VARCHAR(20) NOT NULL CHECK (tipo IN ('avaliacao', 'anuncio')),
+    nome VARCHAR(120) NOT NULL,
+    whatsapp VARCHAR(30) NOT NULL,
+    localizacao VARCHAR(180),
+    tipo_imovel VARCHAR(60),
+    finalidade VARCHAR(80),
+    area_aproximada VARCHAR(60),
+    faixa_preco VARCHAR(100),
+    caracteristicas TEXT,
+    observacoes TEXT,
+    status VARCHAR(30) NOT NULL DEFAULT 'novo',
+    criado_em TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_imoveis_finalidade ON imoveis(finalidade) WHERE ativo = TRUE;
+CREATE INDEX IF NOT EXISTS idx_imoveis_tipo ON imoveis(LOWER(tipo)) WHERE ativo = TRUE;
+CREATE INDEX IF NOT EXISTS idx_leads_criado_em ON leads(criado_em DESC);
+CREATE INDEX IF NOT EXISTS idx_leads_status ON leads(status);

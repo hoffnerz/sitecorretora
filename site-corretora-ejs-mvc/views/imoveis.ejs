@@ -1,0 +1,39 @@
+<%- include('header.ejs') %>
+
+<section class="catalog section page-section">
+    <div class="section-heading catalog-heading">
+        <div><p class="eyebrow">Seleção de imóveis</p><h1>Conheça algumas possibilidades.</h1></div>
+        <div class="catalog-copy"><p>Os cards abaixo demonstram como os anúncios serão apresentados. Fotos, valores e dados reais serão inseridos no catálogo final.</p><span class="demo-label">Conteúdo demonstrativo</span></div>
+    </div>
+
+    <form class="filters" method="get" action="/imoveis" aria-label="Filtros do catálogo">
+        <div class="segmented-control" aria-label="Finalidade">
+            <a class="<%= filtros.finalidade === 'todos' ? 'active' : '' %>" href="/imoveis<%= filtros.tipo !== 'todos' ? '?tipo=' + encodeURIComponent(filtros.tipo) : '' %>">Todos</a>
+            <a class="<%= filtros.finalidade === 'venda' ? 'active' : '' %>" href="/imoveis?finalidade=venda<%= filtros.tipo !== 'todos' ? '&tipo=' + encodeURIComponent(filtros.tipo) : '' %>">Comprar</a>
+            <a class="<%= filtros.finalidade === 'aluguel' ? 'active' : '' %>" href="/imoveis?finalidade=aluguel<%= filtros.tipo !== 'todos' ? '&tipo=' + encodeURIComponent(filtros.tipo) : '' %>">Alugar</a>
+        </div>
+        <input type="hidden" name="finalidade" value="<%= filtros.finalidade %>">
+        <label>
+            <span>Tipo de imóvel</span>
+            <select name="tipo" class="auto-submit-filter">
+                <option value="todos">Todos os tipos</option>
+                <% tipos.forEach(tipo => { %><option value="<%= tipo %>" <%= filtros.tipo === tipo ? 'selected' : '' %>><%= tipo %></option><% }) %>
+            </select>
+        </label>
+    </form>
+
+    <% if (imoveis.length) { %>
+        <div class="listing-grid">
+            <% imoveis.forEach(imovel => { %><%- include('imovel-card.ejs', { imovel }) %><% }) %>
+        </div>
+    <% } else { %>
+        <p class="catalog-status">Nenhum imóvel encontrado com esses filtros.</p>
+    <% } %>
+
+    <div class="catalog-assistance">
+        <p>Não encontrou o que procura?</p>
+        <a href="<%= whatsappUrl('Olá! Encontrei o site e gostaria de procurar um imóvel. Posso contar o que preciso?') %>" target="_blank" rel="noreferrer">Conte suas preferências <span>→</span></a>
+    </div>
+</section>
+
+<%- include('footer.ejs') %>

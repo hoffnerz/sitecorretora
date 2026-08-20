@@ -1,0 +1,27 @@
+<%- include('header.ejs') %>
+
+<section class="property-detail page-section">
+    <div class="property-detail-image listing-image" style="background-image:url('<%= imovel.imagem %>'); background-position:<%= imovel.imagem_posicao || 'center center' %>">
+        <span class="listing-purpose"><%= imovel.finalidade === 'venda' ? 'Venda' : 'Aluguel' %></span>
+        <% if (imovel.demonstracao) { %><span class="listing-demo">Imagem demonstrativa</span><% } %>
+    </div>
+    <div class="property-detail-content">
+        <a class="back-link" href="/imoveis">← Voltar para imóveis</a>
+        <p class="eyebrow"><%= imovel.tipo %> · Cód. <%= imovel.codigo %></p>
+        <h1><%= imovel.titulo %></h1>
+        <p class="listing-location"><%= imovel.localizacao %></p>
+        <div class="property-facts">
+            <span><strong><%= imovel.quartos %></strong> quartos</span>
+            <span><strong><%= imovel.banheiros %></strong> banheiros</span>
+            <span><strong><%= imovel.vagas %></strong> vagas</span>
+            <span><strong><%= imovel.area_texto %></strong> área</span>
+        </div>
+        <% if (imovel.caracteristicas && imovel.caracteristicas.length) { %>
+            <div class="feature-list"><% imovel.caracteristicas.forEach(item => { %><span><%= item %></span><% }) %></div>
+        <% } %>
+        <div class="property-price"><span>Valor</span><strong><%= imovel.preco_texto %></strong></div>
+        <a class="button" href="<%= whatsappUrl('Olá! Tenho interesse no imóvel ' + imovel.codigo + '. Gostaria de conhecer opções parecidas.') %>" target="_blank" rel="noreferrer">Tenho interesse em algo parecido</a>
+    </div>
+</section>
+
+<%- include('footer.ejs') %>

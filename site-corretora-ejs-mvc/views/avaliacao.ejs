@@ -1,0 +1,33 @@
+<%- include('header.ejs') %>
+
+<section class="valuation section page-section">
+    <div class="valuation-copy">
+        <p class="eyebrow">Avaliação de imóveis</p>
+        <h1>Valor não é palpite. É análise, contexto e finalidade.</h1>
+        <p>Uma avaliação profissional considera as características do imóvel, a localização, o mercado e o objetivo da análise. É diferente de uma estimativa automática ou de uma opinião rápida.</p>
+        <ul>
+            <li>Definir uma referência para venda ou locação;</li>
+            <li>Apoiar decisões de compra, partilha ou planejamento;</li>
+            <li>Entender melhor o valor de casas, apartamentos, terrenos e imóveis comerciais.</li>
+        </ul>
+        <div class="valuation-seal"><span>CNAI</span><strong><%= site.cnai %></strong><small>Cadastro Nacional de Avaliadores Imobiliários</small></div>
+    </div>
+
+    <form class="lead-form" method="post" action="/avaliacao">
+        <div class="form-intro"><span>Solicitar orientação</span><h3>Conte um pouco sobre o imóvel</h3><p>Os dados serão registrados e organizados em uma mensagem para o WhatsApp.</p></div>
+        <% if (erroFormulario) { %><p class="form-error"><%= erroFormulario %></p><% } %>
+        <div class="form-grid">
+            <label><span>Nome</span><input name="nome" required placeholder="Como podemos chamar você?"></label>
+            <label><span>WhatsApp</span><input name="whatsapp" required inputmode="tel" placeholder="(67) 00000-0000"></label>
+            <label class="full"><span>Cidade e bairro</span><input name="localizacao" required placeholder="Onde fica o imóvel?"></label>
+            <label><span>Tipo de imóvel</span><select name="tipoImovel"><option>Casa</option><option>Apartamento</option><option>Terreno</option><option>Comercial</option><option>Outro</option></select></label>
+            <label><span>Área aproximada</span><input name="area" placeholder="Ex.: 180 m²"></label>
+            <label class="full"><span>Finalidade</span><select name="finalidade"><option>Venda</option><option>Aluguel</option><option>Compra</option><option>Planejamento</option><option>Partilha</option><option>Outra</option></select></label>
+            <label class="full"><span>Observações</span><textarea name="observacoes" rows="4" placeholder="Conte detalhes que considere importantes"></textarea></label>
+        </div>
+        <button class="button button-light" type="submit">Enviar pedido pelo WhatsApp</button>
+        <small>O envio do formulário não constitui laudo ou avaliação automática.</small>
+    </form>
+</section>
+
+<%- include('footer.ejs') %>

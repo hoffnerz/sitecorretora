@@ -1,0 +1,23 @@
+<%- include('header.ejs') %>
+
+<section class="owner-section section page-section">
+    <div class="owner-heading">
+        <p class="eyebrow">Para proprietários</p>
+        <h1>Tem um imóvel para vender, alugar ou avaliar?</h1>
+        <p>Apresente as informações iniciais e receba orientação sobre os próximos passos.</p>
+    </div>
+    <form class="owner-form" method="post" action="/anunciar">
+        <% if (erroFormulario) { %><p class="form-error full"><%= erroFormulario %></p><% } %>
+        <label><span>Nome</span><input name="nome" required placeholder="Seu nome"></label>
+        <label><span>WhatsApp</span><input name="whatsapp" required inputmode="tel" placeholder="(67) 00000-0000"></label>
+        <label><span>Cidade e bairro</span><input name="localizacao" required placeholder="Localização aproximada"></label>
+        <label><span>Tipo</span><select name="tipoImovel"><option>Casa</option><option>Apartamento</option><option>Terreno</option><option>Comercial</option><option>Outro</option></select></label>
+        <label><span>Finalidade</span><select name="finalidade"><option>Quero vender</option><option>Quero alugar</option></select></label>
+        <label><span>Faixa de preço desejada</span><input name="faixaPreco" placeholder="Valor aproximado"></label>
+        <label class="full"><span>Características</span><input name="caracteristicas" placeholder="Quartos, banheiros, vagas, área e diferenciais"></label>
+        <label class="full"><span>Observações</span><textarea name="observacoes" rows="3" placeholder="Explique brevemente a situação"></textarea></label>
+        <button class="button full" type="submit">Enviar informações pelo WhatsApp</button>
+    </form>
+</section>
+
+<%- include('footer.ejs') %>

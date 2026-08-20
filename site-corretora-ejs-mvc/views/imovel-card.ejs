@@ -1,0 +1,18 @@
+<article class="listing-card">
+    <div class="listing-image" style="background-image:url('<%= imovel.imagem %>'); background-position:<%= imovel.imagem_posicao || 'center center' %>">
+        <span class="listing-purpose"><%= imovel.finalidade === 'venda' ? 'Venda' : 'Aluguel' %></span>
+        <% if (imovel.demonstracao) { %><span class="listing-demo">Demonstração</span><% } %>
+    </div>
+    <div class="listing-content">
+        <div class="listing-meta"><span><%= imovel.tipo %></span><span>Cód. <%= imovel.codigo %></span></div>
+        <h3><%= imovel.titulo %></h3>
+        <p class="listing-location"><%= imovel.localizacao %></p>
+        <div class="listing-facts" aria-label="Características principais">
+            <span><%= imovel.quartos %> quartos</span>
+            <span><%= imovel.banheiros %> banheiros</span>
+            <span><%= imovel.vagas %> vagas</span>
+            <span><%= imovel.area_texto %></span>
+        </div>
+        <div class="listing-footer"><strong><%= imovel.preco_texto %></strong><a href="/imoveis/<%= imovel.codigo %>">Ver detalhes</a></div>
+    </div>
+</article>

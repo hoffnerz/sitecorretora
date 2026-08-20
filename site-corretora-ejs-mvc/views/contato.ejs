@@ -1,0 +1,16 @@
+<%- include('header.ejs') %>
+
+<section class="contact section page-section">
+    <div><p class="eyebrow">Vamos conversar?</p><h1>Seu próximo passo pode começar com uma mensagem.</h1></div>
+    <div class="contact-panel">
+        <p>Escolha o assunto para iniciar uma conversa já identificada.</p>
+        <a href="<%= whatsappUrl('Olá! Encontrei o site e gostaria de procurar um imóvel para comprar.') %>" target="_blank" rel="noreferrer">Quero comprar <span>↗</span></a>
+        <a href="<%= whatsappUrl('Olá! Encontrei o site e gostaria de procurar um imóvel para alugar.') %>" target="_blank" rel="noreferrer">Quero alugar <span>↗</span></a>
+        <a href="<%= whatsappUrl('Olá! Gostaria de anunciar meu imóvel para venda ou aluguel.') %>" target="_blank" rel="noreferrer">Quero anunciar <span>↗</span></a>
+        <a href="<%= whatsappUrl('Olá! Gostaria de solicitar informações sobre a avaliação do meu imóvel.') %>" target="_blank" rel="noreferrer">Quero avaliar <span>↗</span></a>
+        <% if (!site.whatsapp) { %><small>Na versão final, estes botões serão direcionados ao número profissional informado no banco.</small><% } %>
+        <% if (site.email) { %><small>E-mail: <%= site.email %></small><% } %>
+    </div>
+</section>
+
+<%- include('footer.ejs') %>
