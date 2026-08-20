@@ -1,0 +1,46 @@
+<%- include('partials/header.ejs') %>
+
+<section class="admin-page-heading">
+    <div><p class="admin-kicker">Site</p><h1>Conteúdo e dados profissionais</h1><p>Altere informações que aparecem no site sem precisar editar arquivos EJS.</p></div>
+    <a class="admin-secondary-button" href="/" target="_blank" rel="noreferrer">Abrir site ↗</a>
+</section>
+
+<form class="admin-settings-form" action="/admin/configuracoes" method="post">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+    <section class="admin-panel admin-form-section">
+        <div class="admin-panel-heading"><div><p class="admin-kicker">Profissional</p><h2>Dados públicos</h2></div></div>
+        <div class="admin-form-grid two">
+            <label>Nome profissional<input type="text" name="nome_profissional" maxlength="120" value="<%= configuracao.nome_profissional || '' %>" required></label>
+            <label>Região de atuação<input type="text" name="regiao_atuacao" maxlength="120" value="<%= configuracao.regiao_atuacao || '' %>" required></label>
+            <label>CRECI/MS<input type="text" name="creci" maxlength="30" value="<%= configuracao.creci || '' %>" required></label>
+            <label>CNAI<input type="text" name="cnai" maxlength="30" value="<%= configuracao.cnai || '' %>" required></label>
+            <label>WhatsApp<input type="text" name="whatsapp" maxlength="20" value="<%= configuracao.whatsapp || '' %>" placeholder="5567999999999"><small class="admin-field-help">Use DDI + DDD + número, somente números.</small></label>
+            <label>E-mail<input type="email" name="email" maxlength="160" value="<%= configuracao.email || '' %>"></label>
+        </div>
+        <label>Foto profissional por URL<input type="text" name="foto_profissional" maxlength="500" value="<%= configuracao.foto_profissional || '' %>" placeholder="https://..."><small class="admin-field-help">Aparece na página Sobre. Pode ser adicionada depois.</small></label>
+    </section>
+
+    <% let grupoAtual = null; %>
+    <% camposConteudo.forEach((campo, index) => { %>
+        <% if (grupoAtual !== campo.grupo) { %>
+            <% if (grupoAtual !== null) { %></div></section><% } %>
+            <% grupoAtual = campo.grupo; %>
+            <section class="admin-panel admin-form-section">
+                <div class="admin-panel-heading"><div><p class="admin-kicker">Conteúdo</p><h2><%= campo.grupo %></h2></div></div>
+                <div class="admin-form-stack">
+        <% } %>
+                    <label><%= campo.label %>
+                        <% if (campo.tipo === 'textarea') { %>
+                            <textarea name="<%= campo.formName %>" rows="4"><%= conteudo[campo.chave] || '' %></textarea>
+                        <% } else { %>
+                            <input type="text" name="<%= campo.formName %>" value="<%= conteudo[campo.chave] || '' %>">
+                        <% } %>
+                    </label>
+        <% if (index === camposConteudo.length - 1) { %></div></section><% } %>
+    <% }) %>
+
+    <div class="admin-save-bar"><span>As alterações passam a valer assim que forem salvas.</span><button class="admin-primary-button" type="submit">Salvar conteúdo e dados</button></div>
+</form>
+
+<%- include('partials/footer.ejs') %>

@@ -1,0 +1,30 @@
+<%- include('partials/header.ejs') %>
+
+<section class="admin-page-heading">
+    <div><p class="admin-kicker">Resumo</p><h1>O que está acontecendo no site.</h1></div>
+    <a class="admin-primary-button" href="/admin/imoveis/novo">+ Adicionar imóvel</a>
+</section>
+
+<section class="admin-stats">
+    <article><span>Imóveis ativos</span><strong><%= resumo.imoveis_ativos %></strong><small><%= resumo.total_imoveis %> cadastrados no total</small></article>
+    <article><span>Em destaque</span><strong><%= resumo.destaques %></strong><small>Aparecem primeiro no catálogo</small></article>
+    <article><span>Novos contatos</span><strong><%= resumo.leads_novos %></strong><small><%= resumo.total_leads %> contatos recebidos no total</small></article>
+</section>
+
+<section class="admin-panel">
+    <div class="admin-panel-heading"><div><p class="admin-kicker">Últimos contatos</p><h2>Pedidos mais recentes</h2></div><a href="/admin/leads">Ver todos →</a></div>
+    <% if (!leadsRecentes.length) { %>
+        <p class="admin-empty">Ainda não há contatos registrados.</p>
+    <% } else { %>
+        <div class="admin-list">
+            <% leadsRecentes.forEach(lead => { %>
+                <a href="/admin/leads" class="admin-list-row">
+                    <div><strong><%= lead.nome %></strong><span><%= lead.tipo === 'avaliacao' ? 'Avaliação' : 'Anúncio' %> · <%= lead.whatsapp %></span></div>
+                    <span class="admin-badge status-<%= lead.status %>"><%= lead.status.replace('_', ' ') %></span>
+                </a>
+            <% }) %>
+        </div>
+    <% } %>
+</section>
+
+<%- include('partials/footer.ejs') %>

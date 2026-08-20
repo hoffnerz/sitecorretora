@@ -1,0 +1,58 @@
+<%- include('partials/header.ejs') %>
+
+<section class="admin-page-heading">
+    <div><p class="admin-kicker">Atendimento</p><h1>Contatos recebidos</h1><p>Pedidos enviados pelos formulários de anunciar e avaliar imóvel.</p></div>
+</section>
+
+<form class="admin-filter-bar" method="get" action="/admin/leads">
+    <label>Status
+        <select name="status">
+            <option value="todos" <%= filtros.status === 'todos' ? 'selected' : '' %>>Todos</option>
+            <% statusValidos.forEach(status => { %><option value="<%= status %>" <%= filtros.status === status ? 'selected' : '' %>><%= status.replace('_', ' ') %></option><% }) %>
+        </select>
+    </label>
+    <label>Tipo
+        <select name="tipo">
+            <option value="todos" <%= filtros.tipo === 'todos' ? 'selected' : '' %>>Todos</option>
+            <option value="avaliacao" <%= filtros.tipo === 'avaliacao' ? 'selected' : '' %>>Avaliação</option>
+            <option value="anuncio" <%= filtros.tipo === 'anuncio' ? 'selected' : '' %>>Anúncio</option>
+        </select>
+    </label>
+    <button class="admin-secondary-button" type="submit">Filtrar</button>
+</form>
+
+<section class="admin-leads-grid">
+    <% if (!leads.length) { %><div class="admin-panel admin-empty">Nenhum contato encontrado com esses filtros.</div><% } %>
+    <% leads.forEach(lead => { %>
+        <article class="admin-panel admin-lead-card">
+            <header>
+                <div><span class="admin-badge"><%= lead.tipo === 'avaliacao' ? 'Avaliação' : 'Anúncio' %></span><h2><%= lead.nome %></h2><a href="https://wa.me/<%= String(lead.whatsapp || '').replace(/\D/g, '') %>" target="_blank" rel="noreferrer"><%= lead.whatsapp %> ↗</a></div>
+                <small><%= new Date(lead.criado_em).toLocaleString('pt-BR') %></small>
+            </header>
+            <dl class="admin-lead-details">
+                <% if (lead.localizacao) { %><div><dt>Localização</dt><dd><%= lead.localizacao %></dd></div><% } %>
+                <% if (lead.tipo_imovel) { %><div><dt>Tipo</dt><dd><%= lead.tipo_imovel %></dd></div><% } %>
+                <% if (lead.finalidade) { %><div><dt>Finalidade</dt><dd><%= lead.finalidade %></dd></div><% } %>
+                <% if (lead.area_aproximada) { %><div><dt>Área</dt><dd><%= lead.area_aproximada %></dd></div><% } %>
+                <% if (lead.faixa_preco) { %><div><dt>Faixa de preço</dt><dd><%= lead.faixa_preco %></dd></div><% } %>
+                <% if (lead.caracteristicas) { %><div class="wide"><dt>Características</dt><dd><%= lead.caracteristicas %></dd></div><% } %>
+                <% if (lead.observacoes) { %><div class="wide"><dt>Observações</dt><dd><%= lead.observacoes %></dd></div><% } %>
+            </dl>
+            <footer>
+                <form action="/admin/leads/<%= lead.id %>/status" method="post">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                    <select name="status" aria-label="Status do contato">
+                        <% statusValidos.forEach(status => { %><option value="<%= status %>" <%= lead.status === status ? 'selected' : '' %>><%= status.replace('_', ' ') %></option><% }) %>
+                    </select>
+                    <button class="admin-secondary-button" type="submit">Atualizar</button>
+                </form>
+                <form action="/admin/leads/<%= lead.id %>/excluir" method="post" data-confirm="Excluir este contato do banco de dados?">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                    <button class="admin-danger-button" type="submit">Excluir</button>
+                </form>
+            </footer>
+        </article>
+    <% }) %>
+</section>
+
+<%- include('partials/footer.ejs') %>

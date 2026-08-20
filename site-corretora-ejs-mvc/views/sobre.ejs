@@ -1,12 +1,16 @@
 <%- include('header.ejs') %>
 
 <section class="about section page-section">
-    <div class="about-photo" aria-label="Espaço reservado para foto profissional da corretora"><span>Foto profissional da corretora</span></div>
+    <% if (site.fotoProfissional) { %>
+        <div class="about-photo about-photo-image" style="background-image:url('<%= site.fotoProfissional %>')" aria-label="Foto profissional da corretora"></div>
+    <% } else { %>
+        <div class="about-photo" aria-label="Espaço reservado para foto profissional da corretora"><span>Foto profissional da corretora</span></div>
+    <% } %>
     <div class="about-copy">
-        <p class="eyebrow">Sobre a corretora</p>
-        <h1>Meu trabalho começa ouvindo.</h1>
-        <p class="about-lead">Entendo o momento, as prioridades e os planos de cada pessoa para encontrar caminhos possíveis — seja para comprar, alugar, anunciar ou avaliar um imóvel.</p>
-        <p>A experiência como corretora, avaliadora de imóveis e advogada contribui para um atendimento atento e responsável. Cada negociação e cada avaliação, porém, exige análise própria e orientação adequada ao caso.</p>
+        <p class="eyebrow"><%= texto('sobre.eyebrow', 'Sobre a corretora') %></p>
+        <h1><%= texto('sobre.titulo', 'Meu trabalho começa ouvindo.') %></h1>
+        <p class="about-lead"><%= texto('sobre.lead', 'Entendo o momento, as prioridades e os planos de cada pessoa para encontrar caminhos possíveis — seja para comprar, alugar, anunciar ou avaliar um imóvel.') %></p>
+        <p><%= texto('sobre.texto', 'A experiência como corretora, avaliadora de imóveis e advogada contribui para um atendimento atento e responsável. Cada negociação e cada avaliação, porém, exige análise própria e orientação adequada ao caso.') %></p>
         <div class="about-details">
             <div><span>Atuação</span><strong><%= site.regiao %></strong></div>
             <div><span>CRECI/MS</span><strong><%= site.creci %></strong></div>

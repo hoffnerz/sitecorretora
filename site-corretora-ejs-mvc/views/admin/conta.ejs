@@ -1,0 +1,20 @@
+<%- include('partials/header.ejs') %>
+
+<section class="admin-page-heading">
+    <div><p class="admin-kicker">Acesso</p><h1>Minha conta</h1><p>Atualize o usuário usado para entrar no painel administrativo.</p></div>
+</section>
+
+<% if (erroConta) { %><div class="admin-alert error"><%= erroConta %></div><% } %>
+
+<form class="admin-panel admin-form-section admin-account-form" action="/admin/conta" method="post">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="admin-form-grid two">
+        <label>Nome<input type="text" name="nome" value="<%= usuario.nome || '' %>" maxlength="120" required></label>
+        <label>E-mail de acesso<input type="email" name="email" value="<%= usuario.email || '' %>" maxlength="160" required></label>
+        <label>Nova senha<input type="password" name="nova_senha" minlength="10" autocomplete="new-password"><small class="admin-field-help">Deixe vazio para manter a senha atual.</small></label>
+        <label>Confirmar nova senha<input type="password" name="confirmar_senha" minlength="10" autocomplete="new-password"></label>
+    </div>
+    <button class="admin-primary-button" type="submit">Salvar minha conta</button>
+</form>
+
+<%- include('partials/footer.ejs') %>

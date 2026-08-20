@@ -1,20 +1,12 @@
-const pool = require('../db');
+const imovelModel = require('../models/imovelModel');
 
 exports.renderIndex = async (req, res) => {
     try {
-        const result = await pool.query(`
-            SELECT id, codigo, finalidade, tipo, titulo, localizacao, preco_texto,
-                   quartos, banheiros, vagas, area_texto, imagem, imagem_posicao, demonstracao
-            FROM imoveis
-            WHERE ativo = TRUE AND destaque = TRUE
-            ORDER BY ordem ASC, id DESC
-            LIMIT 3
-        `);
-
+        const imoveisDestaque = await imovelModel.listarDestaques(3);
         res.render('index', {
             paginaAtual: 'inicio',
             titulo: 'Imóveis com orientação profissional',
-            imoveisDestaque: result.rows
+            imoveisDestaque
         });
     } catch (err) {
         console.error(err);

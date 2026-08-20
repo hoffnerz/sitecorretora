@@ -2,8 +2,11 @@
 
 <section class="catalog section page-section">
     <div class="section-heading catalog-heading">
-        <div><p class="eyebrow">Seleção de imóveis</p><h1>Conheça algumas possibilidades.</h1></div>
-        <div class="catalog-copy"><p>Os cards abaixo demonstram como os anúncios serão apresentados. Fotos, valores e dados reais serão inseridos no catálogo final.</p><span class="demo-label">Conteúdo demonstrativo</span></div>
+        <div>
+            <p class="eyebrow"><%= texto('catalogo.eyebrow', 'Seleção de imóveis') %></p>
+            <h1><%= texto('catalogo.titulo', 'Conheça algumas possibilidades.') %></h1>
+        </div>
+        <div class="catalog-copy"><p><%= texto('catalogo.intro', 'Explore os imóveis disponíveis e use os filtros para encontrar opções de venda ou aluguel.') %></p></div>
     </div>
 
     <form class="filters" method="get" action="/imoveis" aria-label="Filtros do catálogo">

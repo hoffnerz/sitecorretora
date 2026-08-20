@@ -1,0 +1,37 @@
+<%- include('../partials/header.ejs') %>
+
+<section class="admin-page-heading">
+    <div><p class="admin-kicker">Catálogo</p><h1>Imóveis cadastrados</h1><p>Edite o catálogo publicado sem alterar o código do site.</p></div>
+    <a class="admin-primary-button" href="/admin/imoveis/novo">+ Novo imóvel</a>
+</section>
+
+<section class="admin-panel admin-table-wrap">
+    <% if (!imoveis.length) { %>
+        <div class="admin-empty"><p>Nenhum imóvel cadastrado ainda.</p><a href="/admin/imoveis/novo">Cadastrar o primeiro imóvel</a></div>
+    <% } else { %>
+        <table class="admin-table">
+            <thead><tr><th>Imóvel</th><th>Finalidade</th><th>Valor</th><th>Fotos</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+                <% imoveis.forEach(imovel => { %>
+                    <tr>
+                        <td><strong><%= imovel.titulo %></strong><span>Cód. <%= imovel.codigo %> · <%= imovel.tipo %><br><%= imovel.localizacao %></span></td>
+                        <td><%= imovel.finalidade === 'venda' ? 'Venda' : 'Aluguel' %><% if (imovel.destaque) { %><span class="admin-mini-tag">Destaque</span><% } %></td>
+                        <td><%= imovel.preco_texto %></td>
+                        <td><%= imovel.total_imagens %></td>
+                        <td><span class="admin-badge <%= imovel.ativo ? 'success' : 'muted' %>"><%= imovel.ativo ? 'Publicado' : 'Oculto' %></span></td>
+                        <td class="admin-actions-cell">
+                            <a href="/imoveis/<%= imovel.codigo %>" target="_blank" rel="noreferrer">Ver</a>
+                            <a href="/admin/imoveis/<%= imovel.id %>/editar">Editar</a>
+                            <form action="/admin/imoveis/<%= imovel.id %>/excluir" method="post" data-confirm="Excluir este imóvel e todas as fotos dele?">
+                                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                                <button type="submit">Excluir</button>
+                            </form>
+                        </td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    <% } %>
+</section>
+
+<%- include('../partials/footer.ejs') %>

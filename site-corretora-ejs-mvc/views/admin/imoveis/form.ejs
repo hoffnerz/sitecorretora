@@ -1,0 +1,111 @@
+<%- include('../partials/header.ejs') %>
+
+<section class="admin-page-heading compact">
+    <div>
+        <a class="admin-back-link" href="/admin/imoveis">← Voltar para imóveis</a>
+        <p class="admin-kicker"><%= modo === 'novo' ? 'Cadastro' : 'Edição' %></p>
+        <h1><%= modo === 'novo' ? 'Adicionar imóvel' : 'Editar imóvel' %></h1>
+    </div>
+    <% if (modo === 'editar' && imovel.codigo) { %><a class="admin-secondary-button" href="/imoveis/<%= imovel.codigo %>" target="_blank" rel="noreferrer">Ver no site ↗</a><% } %>
+</section>
+
+<% if (erros && erros.length) { %>
+    <div class="admin-alert error"><strong>Revise os dados:</strong><ul><% erros.forEach(erro => { %><li><%= erro %></li><% }) %></ul></div>
+<% } %>
+
+<form class="admin-edit-grid" action="<%= modo === 'novo' ? '/admin/imoveis' : '/admin/imoveis/' + imovel.id %>" method="post" enctype="multipart/form-data">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+    <section class="admin-panel admin-form-section">
+        <div class="admin-panel-heading"><div><p class="admin-kicker">Informações principais</p><h2>Dados do anúncio</h2></div></div>
+        <div class="admin-form-grid two">
+            <label>Código do imóvel
+                <input type="text" name="codigo" maxlength="30" value="<%= imovel.codigo || '' %>" placeholder="Ex.: CG-001" required>
+            </label>
+            <label>Finalidade
+                <select name="finalidade" required>
+                    <option value="venda" <%= imovel.finalidade === 'venda' ? 'selected' : '' %>>Venda</option>
+                    <option value="aluguel" <%= imovel.finalidade === 'aluguel' ? 'selected' : '' %>>Aluguel</option>
+                </select>
+            </label>
+            <label>Tipo de imóvel
+                <input type="text" name="tipo" maxlength="60" value="<%= imovel.tipo || '' %>" placeholder="Casa, Apartamento, Terreno..." required>
+            </label>
+            <label>Valor exibido
+                <input type="text" name="preco_texto" maxlength="80" value="<%= imovel.preco_texto || '' %>" placeholder="R$ 850.000 ou Valor sob consulta" required>
+            </label>
+        </div>
+        <label>Título do anúncio
+            <input type="text" name="titulo" maxlength="180" value="<%= imovel.titulo || '' %>" required>
+        </label>
+        <label>Descrição do imóvel
+            <textarea name="descricao" rows="6" placeholder="Descreva os ambientes, diferenciais, localização e outras informações importantes."><%= imovel.descricao || '' %></textarea>
+        </label>
+        <label>Localização
+            <input type="text" name="localizacao" maxlength="180" value="<%= imovel.localizacao || '' %>" placeholder="Campo Grande · Bairro" required>
+        </label>
+    </section>
+
+    <aside class="admin-panel admin-form-section admin-publish-box">
+        <div class="admin-panel-heading"><div><p class="admin-kicker">Publicação</p><h2>Visibilidade</h2></div></div>
+        <label class="admin-check"><input type="checkbox" name="ativo" <%= imovel.ativo ? 'checked' : '' %>><span><strong>Publicado</strong><small>O imóvel aparece no catálogo.</small></span></label>
+        <label class="admin-check"><input type="checkbox" name="destaque" <%= imovel.destaque ? 'checked' : '' %>><span><strong>Em destaque</strong><small>Pode aparecer na página inicial.</small></span></label>
+        <label class="admin-check"><input type="checkbox" name="demonstracao" <%= imovel.demonstracao ? 'checked' : '' %>><span><strong>Conteúdo demonstrativo</strong><small>Exibe a identificação de demonstração.</small></span></label>
+        <label>Ordem de exibição
+            <input type="number" name="ordem" value="<%= imovel.ordem ?? 0 %>" step="1">
+        </label>
+        <button class="admin-primary-button full" type="submit"><%= modo === 'novo' ? 'Cadastrar imóvel' : 'Salvar alterações' %></button>
+    </aside>
+
+    <section class="admin-panel admin-form-section">
+        <div class="admin-panel-heading"><div><p class="admin-kicker">Características</p><h2>Detalhes do imóvel</h2></div></div>
+        <div class="admin-form-grid four">
+            <label>Quartos<input type="number" name="quartos" min="0" value="<%= imovel.quartos ?? 0 %>"></label>
+            <label>Banheiros<input type="number" name="banheiros" min="0" value="<%= imovel.banheiros ?? 0 %>"></label>
+            <label>Vagas<input type="number" name="vagas" min="0" value="<%= imovel.vagas ?? 0 %>"></label>
+            <label>Área<input type="text" name="area_texto" maxlength="50" value="<%= imovel.area_texto || '' %>" placeholder="220 m²" required></label>
+        </div>
+        <label>Características adicionais
+            <textarea name="caracteristicas" rows="7" placeholder="Uma característica por linha&#10;Suíte&#10;Área gourmet&#10;Piscina"><%= Array.isArray(imovel.caracteristicas) ? imovel.caracteristicas.join('\n') : (imovel.caracteristicas || '') %></textarea>
+            <small class="admin-field-help">Coloque uma característica por linha.</small>
+        </label>
+    </section>
+
+    <section class="admin-panel admin-form-section">
+        <div class="admin-panel-heading"><div><p class="admin-kicker">Fotos</p><h2>Imagens do anúncio</h2></div></div>
+        <label>Enviar fotos
+            <input type="file" name="imagens" accept="image/jpeg,image/png,image/webp" multiple>
+            <small class="admin-field-help">JPG, PNG ou WEBP. Até 10 arquivos por envio e 8 MB por imagem. As fotos ficam armazenadas no PostgreSQL.</small>
+        </label>
+        <label>Imagem por URL (alternativa)
+            <input type="text" name="imagem" maxlength="500" value="<%= imovel.imagem || '/images/imoveis-demo.jpg' %>" placeholder="https://... ou /images/...">
+            <small class="admin-field-help">É usada quando não há foto enviada pelo painel.</small>
+        </label>
+        <label>Posição da imagem
+            <select name="imagem_posicao">
+                <% ['center center','left center','right center','center top','center bottom'].forEach(posicao => { %>
+                    <option value="<%= posicao %>" <%= (imovel.imagem_posicao || 'center center') === posicao ? 'selected' : '' %>><%= posicao %></option>
+                <% }) %>
+            </select>
+        </label>
+
+        <% if (imovel.imagens && imovel.imagens.length) { %>
+            <div class="admin-image-grid">
+                <% imovel.imagens.forEach(imagem => { %>
+                    <article class="admin-image-card">
+                        <img src="<%= imagem.url %>" alt="Foto do imóvel">
+                        <div><strong><%= imagem.principal ? 'Principal' : 'Foto' %></strong><small><%= imagem.nome_arquivo || 'Imagem enviada' %></small></div>
+                        <div class="admin-image-actions">
+                            <% if (!imagem.principal) { %>
+                                <button class="admin-inline-form-button" type="submit" formaction="/admin/imoveis/<%= imovel.id %>/imagens/<%= imagem.id %>/principal" formenctype="application/x-www-form-urlencoded">Tornar principal</button>
+                            <% } %>
+                            <button class="admin-inline-form-button danger" type="submit" formaction="/admin/imoveis/<%= imovel.id %>/imagens/<%= imagem.id %>/excluir" formenctype="application/x-www-form-urlencoded" onclick="return confirm('Remover esta foto?')">Remover</button>
+                        </div>
+                    </article>
+                <% }) %>
+            </div>
+        <% } %>
+    </section>
+</form>
+
+<%- include('../partials/footer.ejs') %>

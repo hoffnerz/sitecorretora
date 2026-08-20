@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex,nofollow">
+    <title><%= titulo %> | Administração</title>
+    <link rel="stylesheet" href="/admin.css">
+</head>
+<body class="admin-login-body">
+    <main class="admin-login-card">
+        <a class="admin-login-brand" href="/"><span>C</span><strong>Painel administrativo</strong></a>
+        <p class="admin-kicker">Acesso restrito</p>
+        <h1>Gerencie o site em um só lugar.</h1>
+        <p class="admin-login-copy">Entre para cadastrar imóveis, atualizar os dados profissionais, editar textos e acompanhar os contatos recebidos.</p>
+
+        <% if (erroLogin) { %><div class="admin-alert error"><%= erroLogin %></div><% } %>
+        <% if (adminFlash) { %><div class="admin-alert <%= adminFlash.tipo === 'sucesso' ? 'success' : 'error' %>"><%= adminFlash.mensagem %></div><% } %>
+
+        <form class="admin-form" action="/admin/login" method="post">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <label>E-mail
+                <input type="email" name="email" autocomplete="username" required autofocus>
+            </label>
+            <label>Senha
+                <input type="password" name="senha" autocomplete="current-password" required>
+            </label>
+            <button class="admin-primary-button" type="submit">Entrar no painel</button>
+        </form>
+        <a class="admin-back-site" href="/">← Voltar para o site</a>
+    </main>
+</body>
+</html>

@@ -710,3 +710,37 @@ footer > a { font-size: 11px; font-weight: 800; justify-self: end; }
   .property-detail-content { padding: 42px 24px 62px; }
   .segmented-control { flex-wrap: wrap; }
 }
+
+.about-photo-image {
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.property-gallery {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 10px;
+}
+.property-gallery a {
+  aspect-ratio: 4 / 3;
+  display: block;
+  overflow: hidden;
+}
+.property-gallery img {
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+@media (max-width: 700px) {
+  .property-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.property-description {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 18px 0 28px;
+  white-space: pre-line;
+}

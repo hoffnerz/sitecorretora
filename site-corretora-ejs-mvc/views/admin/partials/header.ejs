@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex,nofollow">
+    <title><%= titulo %> | Administração</title>
+    <link rel="stylesheet" href="/admin.css">
+</head>
+<body class="admin-body">
+<div class="admin-shell">
+    <aside class="admin-sidebar">
+        <a class="admin-brand" href="/admin">
+            <span class="admin-brand-mark">C</span>
+            <span><strong>Painel da Corretora</strong><small><%= site.nome %></small></span>
+        </a>
+        <nav class="admin-nav">
+            <a class="<%= paginaAdmin === 'dashboard' ? 'active' : '' %>" href="/admin">Visão geral</a>
+            <a class="<%= paginaAdmin === 'imoveis' ? 'active' : '' %>" href="/admin/imoveis">Imóveis</a>
+            <a class="<%= paginaAdmin === 'leads' ? 'active' : '' %>" href="/admin/leads">Contatos recebidos</a>
+            <a class="<%= paginaAdmin === 'configuracoes' ? 'active' : '' %>" href="/admin/configuracoes">Conteúdo e dados</a>
+            <a class="<%= paginaAdmin === 'conta' ? 'active' : '' %>" href="/admin/conta">Minha conta</a>
+        </nav>
+        <div class="admin-sidebar-footer">
+            <a href="/" target="_blank" rel="noreferrer">Abrir site ↗</a>
+            <form action="/admin/logout" method="post">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button type="submit" class="admin-link-button">Sair</button>
+            </form>
+        </div>
+    </aside>
+
+    <main class="admin-main">
+        <header class="admin-topbar">
+            <div>
+                <span class="admin-kicker">Administração</span>
+                <strong><%= titulo %></strong>
+            </div>
+            <div class="admin-user"><span><%= adminUser?.nome || 'Administrador' %></span><small><%= adminUser?.email || '' %></small></div>
+        </header>
+
+        <% if (adminFlash) { %>
+            <div class="admin-alert <%= adminFlash.tipo === 'sucesso' ? 'success' : 'error' %>"><%= adminFlash.mensagem %></div>
+        <% } %>
