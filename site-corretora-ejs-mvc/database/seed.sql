@@ -49,7 +49,7 @@ DELETE FROM imovel_caracteristicas
 WHERE imovel_id IN (SELECT id FROM imoveis WHERE codigo IN ('D-101', 'D-202', 'D-303'));
 
 INSERT INTO imovel_caracteristicas (imovel_id, nome, ordem)
-SELECT id, caracteristica, ordem
+SELECT imoveis.id, dados.caracteristica, dados.ordem
 FROM (
     VALUES
       ('D-101', 'Suíte', 1),
