@@ -44,6 +44,14 @@ a { color: inherit; text-decoration: none; }
   width: fit-content;
 }
 
+.brand-logo {
+  background: #fff;
+  display: block;
+  height: 64px;
+  object-fit: contain;
+  width: 64px;
+}
+
 .brand-mark {
   border: 1px solid var(--ink);
   display: grid;
@@ -303,6 +311,7 @@ h1 em { color: var(--copper); font-weight: 400; }
 
 @media (max-width: 640px) {
   .site-header { padding: 13px 18px; }
+  .brand-logo { height: 50px; width: 50px; }
   .brand strong { font-size: 15px; }
   .brand small { font-size: 8px; }
   .brand-mark { height: 34px; width: 34px; }
