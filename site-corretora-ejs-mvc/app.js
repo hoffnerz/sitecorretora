@@ -35,8 +35,11 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 let sessionSecret = process.env.SESSION_SECRET;
 if (!sessionSecret) {
+    if (process.env.NODE_ENV === 'production') {
+        throw new Error('SESSION_SECRET é obrigatória em produção. Configure-a nas variáveis do Coolify.');
+    }
     sessionSecret = crypto.randomBytes(48).toString('hex');
-    console.warn('AVISO: SESSION_SECRET não foi definido. As sessões serão invalidadas ao reiniciar o servidor.');
+    console.warn('AVISO: SESSION_SECRET não foi definido. Usando uma chave temporária apenas para desenvolvimento.');
 }
 
 app.use(session({
@@ -82,13 +85,13 @@ app.use(async (req, res, next) => {
     };
 
     res.locals.site = {
-        nome: config.nome_profissional || 'Corretora de Imóveis',
+        nome: config.nome_profissional || 'Monique Bento',
         creci: config.creci || '14.611',
-        cnai: config.cnai || '51.904',
+        cnai: config.cnai || '51.974',
         whatsapp: String(config.whatsapp || '').replace(/\D/g, ''),
-        email: config.email || '',
+        email: config.email || 'monique_bento_@hotmail.com',
         regiao: config.regiao_atuacao || 'Mato Grosso do Sul',
-        fotoProfissional: config.foto_profissional || ''
+        fotoProfissional: config.foto_profissional || '/images/monique-bento.png'
     };
 
     res.locals.whatsappUrl = mensagem => {
@@ -100,7 +103,7 @@ app.use(async (req, res, next) => {
     const servicosPadrao = [
         {
             numero: '01', titulo: 'Comprar um imóvel',
-            descricao: 'Conte o que procura e encontre opções alinhadas ao seu momento, à sua rotina e aos seus planos.',
+            descricao: 'Encontre imóveis urbanos e rurais alinhados ao seu momento, à sua rotina e aos seus planos.',
             linkTexto: 'Ver imóveis à venda', linkUrl: '/imoveis?finalidade=venda'
         },
         {
@@ -110,12 +113,12 @@ app.use(async (req, res, next) => {
         },
         {
             numero: '03', titulo: 'Anunciar meu imóvel',
-            descricao: 'Apresente seu imóvel para venda ou locação e entenda como funciona o atendimento.',
+            descricao: 'Apresente seu imóvel urbano ou rural para venda ou locação e receba atendimento personalizado.',
             linkTexto: 'Quero anunciar', linkUrl: '/anunciar'
         },
         {
             numero: '04', titulo: 'Avaliar meu imóvel',
-            descricao: 'Solicite uma análise profissional considerando localização, características e finalidade.',
+            descricao: 'Solicite uma avaliação profissional de imóveis urbanos ou rurais, conforme suas características e finalidade.',
             linkTexto: 'Quero avaliar', linkUrl: '/avaliacao'
         }
     ];

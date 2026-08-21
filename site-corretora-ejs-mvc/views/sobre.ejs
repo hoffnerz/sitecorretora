@@ -1,18 +1,24 @@
 <%- include('header.ejs') %>
 
 <section class="about section page-section">
-    <% if (site.fotoProfissional) { %>
-        <div class="about-photo about-photo-image" style="background-image:url('<%= site.fotoProfissional %>')" aria-label="Foto profissional da corretora"></div>
-    <% } else { %>
-        <div class="about-photo" aria-label="Espaço reservado para foto profissional da corretora"><span>Foto profissional da corretora</span></div>
-    <% } %>
+    <div class="about-media">
+        <figure class="about-photo">
+            <img src="<%= site.fotoProfissional %>" alt="Monique Bento, corretora e avaliadora de imóveis">
+        </figure>
+        <div class="about-logo-card">
+            <img src="/images/logo-monique.png" alt="Logo de Monique Bento, CRECI/MS 14.611">
+        </div>
+    </div>
     <div class="about-copy">
         <p class="eyebrow"><%= texto('sobre.eyebrow', 'Sobre a corretora') %></p>
         <h1><%= texto('sobre.titulo', 'Meu trabalho começa ouvindo.') %></h1>
-        <p class="about-lead"><%= texto('sobre.lead', 'Entendo o momento, as prioridades e os planos de cada pessoa para encontrar caminhos possíveis — seja para comprar, alugar, anunciar ou avaliar um imóvel.') %></p>
-        <p><%= texto('sobre.texto', 'A experiência como corretora, avaliadora de imóveis e advogada contribui para um atendimento atento e responsável. Cada negociação e cada avaliação, porém, exige análise própria e orientação adequada ao caso.') %></p>
+        <p class="about-lead"><%= texto('sobre.lead', 'Entendo o momento, as prioridades e os planos de cada pessoa para encontrar caminhos possíveis — seja para comprar, alugar, anunciar ou avaliar imóveis urbanos e rurais.') %></p>
+        <p><%= texto('sobre.texto', 'Bacharel em Direito e correspondente jurídica, atuo como corretora e avaliadora de imóveis com atendimento atento, responsável e personalizado. Cada negociação e cada avaliação recebe uma análise própria, respeitando as características do imóvel e as necessidades do cliente.') %></p>
         <div class="about-details">
-            <div><span>Atuação</span><strong><%= site.regiao %></strong></div>
+            <div><span>Região de atuação</span><strong><%= site.regiao %></strong></div>
+            <div><span>Segmentos</span><strong>Imóveis urbanos e rurais</strong></div>
+            <div><span>Formação</span><strong>Bacharelado em Direito</strong></div>
+            <div><span>Área complementar</span><strong>Correspondente jurídica</strong></div>
             <div><span>CRECI/MS</span><strong><%= site.creci %></strong></div>
             <div><span>CNAI</span><strong><%= site.cnai %></strong></div>
         </div>

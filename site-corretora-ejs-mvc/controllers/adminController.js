@@ -165,12 +165,11 @@ exports.novoImovel = (req, res) => {
             quartos: 0,
             banheiros: 0,
             vagas: 0,
-            imagem: '/images/imoveis-demo.jpg',
+            imagem: '',
             imagem_posicao: 'center center',
             ordem: 0,
             ativo: true,
             destaque: false,
-            demonstracao: false,
             caracteristicas: [],
             imagens: []
         },

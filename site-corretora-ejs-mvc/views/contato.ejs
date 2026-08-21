@@ -11,8 +11,7 @@
         <a href="<%= whatsappUrl('Olá! Encontrei o site e gostaria de procurar um imóvel para alugar.') %>" target="_blank" rel="noreferrer">Quero alugar <span>↗</span></a>
         <a href="<%= whatsappUrl('Olá! Gostaria de anunciar meu imóvel para venda ou aluguel.') %>" target="_blank" rel="noreferrer">Quero anunciar <span>↗</span></a>
         <a href="<%= whatsappUrl('Olá! Gostaria de solicitar informações sobre a avaliação do meu imóvel.') %>" target="_blank" rel="noreferrer">Quero avaliar <span>↗</span></a>
-        <% if (!site.whatsapp) { %><small>Configure o número profissional pelo painel administrativo.</small><% } %>
-        <% if (site.email) { %><small>E-mail: <%= site.email %></small><% } %>
+        <a class="contact-email" href="mailto:<%= site.email %>"><%= site.email %> <span>↗</span></a>
     </div>
 </section>
 

@@ -2,9 +2,13 @@
 
 <section class="property-detail page-section">
     <div>
-        <div class="property-detail-image listing-image" style="background-image:url('<%= imovel.imagem %>'); background-position:<%= imovel.imagem_posicao || 'center center' %>">
+        <div class="property-detail-image listing-image">
+            <% if (imovel.imagem) { %>
+                <img src="<%= imovel.imagem %>" alt="<%= imovel.titulo %>" style="object-position:<%= imovel.imagem_posicao || 'center center' %>">
+            <% } else { %>
+                <span class="listing-image-empty">Foto em breve</span>
+            <% } %>
             <span class="listing-purpose"><%= imovel.finalidade === 'venda' ? 'Venda' : 'Aluguel' %></span>
-            <% if (imovel.demonstracao) { %><span class="listing-demo">Imagem demonstrativa</span><% } %>
         </div>
         <% if (imovel.imagens && imovel.imagens.length > 1) { %>
             <div class="property-gallery" aria-label="Galeria do imóvel">

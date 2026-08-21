@@ -1,7 +1,11 @@
 <article class="listing-card">
-    <div class="listing-image" style="background-image:url('<%= imovel.imagem %>'); background-position:<%= imovel.imagem_posicao || 'center center' %>">
+    <div class="listing-image">
+        <% if (imovel.imagem) { %>
+            <img src="<%= imovel.imagem %>" alt="<%= imovel.titulo %>" loading="lazy" style="object-position:<%= imovel.imagem_posicao || 'center center' %>">
+        <% } else { %>
+            <span class="listing-image-empty">Foto em breve</span>
+        <% } %>
         <span class="listing-purpose"><%= imovel.finalidade === 'venda' ? 'Venda' : 'Aluguel' %></span>
-        <% if (imovel.demonstracao) { %><span class="listing-demo">Demonstração</span><% } %>
     </div>
     <div class="listing-content">
         <div class="listing-meta"><span><%= imovel.tipo %></span><span>Cód. <%= imovel.codigo %></span></div>

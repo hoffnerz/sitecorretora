@@ -50,7 +50,6 @@
         <div class="admin-panel-heading"><div><p class="admin-kicker">Publicação</p><h2>Visibilidade</h2></div></div>
         <label class="admin-check"><input type="checkbox" name="ativo" <%= imovel.ativo ? 'checked' : '' %>><span><strong>Publicado</strong><small>O imóvel aparece no catálogo.</small></span></label>
         <label class="admin-check"><input type="checkbox" name="destaque" <%= imovel.destaque ? 'checked' : '' %>><span><strong>Em destaque</strong><small>Pode aparecer na página inicial.</small></span></label>
-        <label class="admin-check"><input type="checkbox" name="demonstracao" <%= imovel.demonstracao ? 'checked' : '' %>><span><strong>Conteúdo demonstrativo</strong><small>Exibe a identificação de demonstração.</small></span></label>
         <label>Ordem de exibição
             <input type="number" name="ordem" value="<%= imovel.ordem ?? 0 %>" step="1">
         </label>
@@ -78,7 +77,7 @@
             <small class="admin-field-help">JPG, PNG ou WEBP. Até 10 arquivos por envio e 8 MB por imagem. As fotos ficam armazenadas no PostgreSQL.</small>
         </label>
         <label>Imagem por URL (alternativa)
-            <input type="text" name="imagem" maxlength="500" value="<%= imovel.imagem || '/images/imoveis-demo.jpg' %>" placeholder="https://... ou /images/...">
+            <input type="text" name="imagem" maxlength="500" value="<%= imovel.imagem || '' %>" placeholder="https://... ou /images/...">
             <small class="admin-field-help">É usada quando não há foto enviada pelo painel.</small>
         </label>
         <label>Posição da imagem

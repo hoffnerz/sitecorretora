@@ -3,14 +3,14 @@ const pool = require('../db');
 const IMAGEM_SQL = `
     COALESCE(
         CASE WHEN img.id IS NOT NULL THEN '/media/imoveis/' || img.id::text END,
-        i.imagem
+        NULLIF(i.imagem, '')
     ) AS imagem
 `;
 
 async function listarDestaques(limite = 3) {
     const result = await pool.query(`
         SELECT i.id, i.codigo, i.finalidade, i.tipo, i.titulo, i.localizacao, i.preco_texto,
-               i.quartos, i.banheiros, i.vagas, i.area_texto, i.imagem_posicao, i.demonstracao,
+               i.quartos, i.banheiros, i.vagas, i.area_texto, i.imagem_posicao,
                ${IMAGEM_SQL}
         FROM imoveis i
         LEFT JOIN LATERAL (
@@ -44,7 +44,7 @@ async function listar({ finalidade = 'todos', tipo = 'todos' } = {}) {
     const result = await pool.query(`
         SELECT i.id, i.codigo, i.finalidade, i.tipo, i.titulo, i.localizacao, i.preco_texto,
                i.quartos, i.banheiros, i.vagas, i.area_texto, i.imagem_posicao,
-               i.demonstracao, i.destaque,
+               i.destaque,
                ${IMAGEM_SQL}
         FROM imoveis i
         LEFT JOIN LATERAL (

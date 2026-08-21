@@ -1,5 +1,13 @@
 const pool = require('../db');
 
+const POSICOES_IMAGEM = new Set([
+    'center center',
+    'left center',
+    'right center',
+    'center top',
+    'center bottom'
+]);
+
 function normalizarCaracteristicas(texto) {
     return String(texto || '')
         .split(/\r?\n|,/)
@@ -9,6 +17,8 @@ function normalizarCaracteristicas(texto) {
 }
 
 function normalizarDados(body) {
+    const imagemPosicao = String(body.imagem_posicao || 'center center').trim();
+
     return {
         codigo: String(body.codigo || '').trim(),
         finalidade: body.finalidade === 'aluguel' ? 'aluguel' : 'venda',
@@ -21,9 +31,8 @@ function normalizarDados(body) {
         banheiros: Math.max(0, Number.parseInt(body.banheiros, 10) || 0),
         vagas: Math.max(0, Number.parseInt(body.vagas, 10) || 0),
         area_texto: String(body.area_texto || '').trim(),
-        imagem: String(body.imagem || '').trim() || '/images/imoveis-demo.jpg',
-        imagem_posicao: String(body.imagem_posicao || 'center center').trim() || 'center center',
-        demonstracao: body.demonstracao === 'on' || body.demonstracao === 'true' || body.demonstracao === '1',
+        imagem: String(body.imagem || '').trim() || null,
+        imagem_posicao: POSICOES_IMAGEM.has(imagemPosicao) ? imagemPosicao : 'center center',
         destaque: body.destaque === 'on' || body.destaque === 'true' || body.destaque === '1',
         ativo: body.ativo === 'on' || body.ativo === 'true' || body.ativo === '1',
         ordem: Number.parseInt(body.ordem, 10) || 0,
@@ -132,17 +141,17 @@ async function criar(body, arquivos = []) {
             INSERT INTO imoveis (
                 codigo, finalidade, tipo, titulo, descricao, localizacao, preco_texto,
                 quartos, banheiros, vagas, area_texto, imagem, imagem_posicao,
-                demonstracao, destaque, ordem, ativo, atualizado_em
+                destaque, ordem, ativo, atualizado_em
             ) VALUES (
                 $1, $2, $3, $4, $5, $6, $7,
                 $8, $9, $10, $11, $12, $13,
-                $14, $15, $16, $17, NOW()
+                $14, $15, $16, NOW()
             ) RETURNING *
         `, [
             dados.codigo, dados.finalidade, dados.tipo, dados.titulo, dados.descricao || null,
             dados.localizacao, dados.preco_texto, dados.quartos, dados.banheiros,
             dados.vagas, dados.area_texto, dados.imagem, dados.imagem_posicao,
-            dados.demonstracao, dados.destaque, dados.ordem, dados.ativo
+            dados.destaque, dados.ordem, dados.ativo
         ]);
 
         const imovel = result.rows[0];
@@ -188,18 +197,17 @@ async function atualizar(id, body, arquivos = []) {
                 area_texto = $11,
                 imagem = $12,
                 imagem_posicao = $13,
-                demonstracao = $14,
-                destaque = $15,
-                ordem = $16,
-                ativo = $17,
+                destaque = $14,
+                ordem = $15,
+                ativo = $16,
                 atualizado_em = NOW()
-            WHERE id = $18
+            WHERE id = $17
             RETURNING *
         `, [
             dados.codigo, dados.finalidade, dados.tipo, dados.titulo, dados.descricao || null,
             dados.localizacao, dados.preco_texto, dados.quartos, dados.banheiros,
             dados.vagas, dados.area_texto, dados.imagem, dados.imagem_posicao,
-            dados.demonstracao, dados.destaque, dados.ordem, dados.ativo, id
+            dados.destaque, dados.ordem, dados.ativo, id
         ]);
 
         if (!result.rowCount) {

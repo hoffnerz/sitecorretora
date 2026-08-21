@@ -32,9 +32,8 @@ CREATE TABLE IF NOT EXISTS imoveis (
     banheiros INTEGER NOT NULL DEFAULT 0 CHECK (banheiros >= 0),
     vagas INTEGER NOT NULL DEFAULT 0 CHECK (vagas >= 0),
     area_texto VARCHAR(50) NOT NULL,
-    imagem VARCHAR(500) NOT NULL DEFAULT '/images/imoveis-demo.jpg',
+    imagem VARCHAR(500),
     imagem_posicao VARCHAR(40) NOT NULL DEFAULT 'center center',
-    demonstracao BOOLEAN NOT NULL DEFAULT FALSE,
     destaque BOOLEAN NOT NULL DEFAULT FALSE,
     ordem INTEGER NOT NULL DEFAULT 0,
     ativo BOOLEAN NOT NULL DEFAULT TRUE,
@@ -47,6 +46,19 @@ ALTER TABLE imoveis
 
 ALTER TABLE imoveis
     ALTER COLUMN imagem TYPE VARCHAR(500);
+
+ALTER TABLE imoveis
+    ALTER COLUMN imagem DROP DEFAULT;
+
+ALTER TABLE imoveis
+    ALTER COLUMN imagem DROP NOT NULL;
+
+UPDATE imoveis
+SET imagem = NULL
+WHERE imagem = '/images/imoveis-demo.jpg';
+
+ALTER TABLE imoveis
+    DROP COLUMN IF EXISTS demonstracao;
 
 CREATE TABLE IF NOT EXISTS imovel_caracteristicas (
     id BIGSERIAL PRIMARY KEY,

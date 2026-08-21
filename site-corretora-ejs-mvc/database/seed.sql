@@ -1,12 +1,21 @@
 INSERT INTO configuracao_site (id, nome_profissional, creci, cnai, whatsapp, email, regiao_atuacao)
-VALUES (1, 'Corretora de Imóveis', '14.611', '51.904', NULL, NULL, 'Mato Grosso do Sul')
+VALUES (1, 'Monique Bento', '14.611', '51.974', NULL, 'monique_bento_@hotmail.com', 'Mato Grosso do Sul')
 ON CONFLICT (id) DO NOTHING;
 
+UPDATE configuracao_site SET nome_profissional = 'Monique Bento', atualizado_em = NOW()
+WHERE id = 1 AND nome_profissional = 'Corretora de Imóveis';
+
+UPDATE configuracao_site SET cnai = '51.974', atualizado_em = NOW()
+WHERE id = 1 AND REPLACE(cnai, '.', '') = '51904';
+
+UPDATE configuracao_site SET email = 'monique_bento_@hotmail.com', atualizado_em = NOW()
+WHERE id = 1 AND COALESCE(TRIM(email), '') = '';
+
 INSERT INTO conteudo_site (chave, valor) VALUES
-('home.hero_eyebrow', 'Atendimento próximo em Mato Grosso do Sul'),
+('home.hero_eyebrow', 'Imóveis urbanos e rurais em Mato Grosso do Sul'),
 ('home.hero_titulo', 'Seu imóvel envolve uma decisão importante.'),
 ('home.hero_destaque', 'Faça com orientação.'),
-('home.hero_descricao', 'Atendimento personalizado para comprar, alugar, anunciar ou entender melhor o valor do seu imóvel.'),
+('home.hero_descricao', 'Atendimento personalizado para comprar, alugar, anunciar ou avaliar imóveis urbanos e rurais.'),
 ('home.hero_nota_rotulo', 'Atendimento direto'),
 ('home.hero_nota_texto', 'Da primeira conversa à decisão'),
 ('home.servicos_eyebrow', 'Como posso ajudar?'),
@@ -17,12 +26,12 @@ INSERT INTO conteudo_site (chave, valor) VALUES
 ('home.catalogo_intro', 'Veja alguns imóveis em destaque e acesse o catálogo completo para conhecer as opções disponíveis.'),
 ('catalogo.eyebrow', 'Seleção de imóveis'),
 ('catalogo.titulo', 'Conheça algumas possibilidades.'),
-('catalogo.intro', 'Explore os imóveis disponíveis e use os filtros para encontrar opções de venda ou aluguel.'),
+('catalogo.intro', 'Explore os imóveis urbanos e rurais disponíveis e use os filtros para encontrar opções de venda ou aluguel.'),
 ('servicos.eyebrow', 'Como posso ajudar?'),
 ('servicos.titulo', 'Um atendimento para cada momento.'),
 ('servicos.intro', 'Escolha por onde quer começar. Cada caminho leva a um contato simples, claro e direto com a corretora.'),
 ('servico.1.titulo', 'Comprar um imóvel'),
-('servico.1.descricao', 'Conte o que procura e encontre opções alinhadas ao seu momento, à sua rotina e aos seus planos.'),
+('servico.1.descricao', 'Encontre imóveis urbanos e rurais alinhados ao seu momento, à sua rotina e aos seus planos.'),
 ('servico.1.link_texto', 'Ver imóveis à venda'),
 ('servico.1.link_url', '/imoveis?finalidade=venda'),
 ('servico.2.titulo', 'Alugar um imóvel'),
@@ -30,64 +39,45 @@ INSERT INTO conteudo_site (chave, valor) VALUES
 ('servico.2.link_texto', 'Ver imóveis para alugar'),
 ('servico.2.link_url', '/imoveis?finalidade=aluguel'),
 ('servico.3.titulo', 'Anunciar meu imóvel'),
-('servico.3.descricao', 'Apresente seu imóvel para venda ou locação e entenda como funciona o atendimento.'),
+('servico.3.descricao', 'Apresente seu imóvel urbano ou rural para venda ou locação e receba atendimento personalizado.'),
 ('servico.3.link_texto', 'Quero anunciar'),
 ('servico.3.link_url', '/anunciar'),
 ('servico.4.titulo', 'Avaliar meu imóvel'),
-('servico.4.descricao', 'Solicite uma análise profissional considerando localização, características e finalidade.'),
+('servico.4.descricao', 'Solicite uma avaliação profissional de imóveis urbanos ou rurais, conforme suas características e finalidade.'),
 ('servico.4.link_texto', 'Quero avaliar'),
 ('servico.4.link_url', '/avaliacao'),
 ('sobre.eyebrow', 'Sobre a corretora'),
 ('sobre.titulo', 'Meu trabalho começa ouvindo.'),
-('sobre.lead', 'Entendo o momento, as prioridades e os planos de cada pessoa para encontrar caminhos possíveis — seja para comprar, alugar, anunciar ou avaliar um imóvel.'),
-('sobre.texto', 'A experiência como corretora, avaliadora de imóveis e advogada contribui para um atendimento atento e responsável. Cada negociação e cada avaliação, porém, exige análise própria e orientação adequada ao caso.'),
+('sobre.lead', 'Entendo o momento, as prioridades e os planos de cada pessoa para encontrar caminhos possíveis — seja para comprar, alugar, anunciar ou avaliar imóveis urbanos e rurais.'),
+('sobre.texto', 'Bacharel em Direito e correspondente jurídica, atuo como corretora e avaliadora de imóveis com atendimento atento, responsável e personalizado. Cada negociação e cada avaliação recebe uma análise própria, respeitando as características do imóvel e as necessidades do cliente.'),
 ('contato.eyebrow', 'Vamos conversar?'),
 ('contato.titulo', 'Seu próximo passo pode começar com uma mensagem.'),
 ('contato.intro', 'Escolha o assunto para iniciar uma conversa já identificada.')
 ON CONFLICT (chave) DO NOTHING;
 
-INSERT INTO imoveis (
-    codigo, finalidade, tipo, titulo, localizacao, preco_texto,
-    quartos, banheiros, vagas, area_texto, imagem, imagem_posicao,
-    demonstracao, destaque, ordem
-) VALUES
-(
-    'D-101', 'venda', 'Casa', 'Casa contemporânea com ambientes integrados',
-    'Campo Grande · bairro a confirmar', 'R$ 1.250.000',
-    3, 4, 2, '220 m²', '/images/imoveis-demo.jpg', 'left center', TRUE, TRUE, 1
-),
-(
-    'D-202', 'aluguel', 'Apartamento', 'Apartamento iluminado e pronto para morar',
-    'Campo Grande · região a confirmar', 'R$ 3.200/mês',
-    2, 2, 1, '92 m²', '/images/imoveis-demo.jpg', 'center center', TRUE, TRUE, 2
-),
-(
-    'D-303', 'venda', 'Apartamento', 'Apartamento em edifício com área arborizada',
-    'Campo Grande · bairro a confirmar', 'Valor sob consulta',
-    3, 3, 2, '148 m²', '/images/imoveis-demo.jpg', 'right center', TRUE, TRUE, 3
-)
-ON CONFLICT (codigo) DO NOTHING;
+UPDATE conteudo_site SET valor = 'Imóveis urbanos e rurais em Mato Grosso do Sul', atualizado_em = NOW()
+WHERE chave = 'home.hero_eyebrow' AND valor = 'Atendimento próximo em Mato Grosso do Sul';
 
-INSERT INTO imovel_caracteristicas (imovel_id, nome, ordem)
-SELECT imoveis.id, dados.caracteristica, dados.ordem
-FROM (
-    VALUES
-      ('D-101', 'Suíte', 1),
-      ('D-101', 'Área gourmet', 2),
-      ('D-101', 'Jardim', 3),
-      ('D-101', 'Ambientes integrados', 4),
-      ('D-202', 'Varanda', 1),
-      ('D-202', 'Sala integrada', 2),
-      ('D-202', 'Elevador', 3),
-      ('D-202', 'Armários', 4),
-      ('D-303', 'Sacada', 1),
-      ('D-303', 'Condomínio', 2),
-      ('D-303', 'Paisagismo', 3),
-      ('D-303', 'Portaria', 4)
-) AS dados(codigo, caracteristica, ordem)
-JOIN imoveis ON imoveis.codigo = dados.codigo
-WHERE NOT EXISTS (
-    SELECT 1
-    FROM imovel_caracteristicas c
-    WHERE c.imovel_id = imoveis.id AND c.nome = dados.caracteristica
-);
+UPDATE conteudo_site SET valor = 'Atendimento personalizado para comprar, alugar, anunciar ou avaliar imóveis urbanos e rurais.', atualizado_em = NOW()
+WHERE chave = 'home.hero_descricao' AND valor = 'Atendimento personalizado para comprar, alugar, anunciar ou entender melhor o valor do seu imóvel.';
+
+UPDATE conteudo_site SET valor = 'Explore os imóveis urbanos e rurais disponíveis e use os filtros para encontrar opções de venda ou aluguel.', atualizado_em = NOW()
+WHERE chave = 'catalogo.intro' AND valor = 'Explore os imóveis disponíveis e use os filtros para encontrar opções de venda ou aluguel.';
+
+UPDATE conteudo_site SET valor = 'Encontre imóveis urbanos e rurais alinhados ao seu momento, à sua rotina e aos seus planos.', atualizado_em = NOW()
+WHERE chave = 'servico.1.descricao' AND valor = 'Conte o que procura e encontre opções alinhadas ao seu momento, à sua rotina e aos seus planos.';
+
+UPDATE conteudo_site SET valor = 'Apresente seu imóvel urbano ou rural para venda ou locação e receba atendimento personalizado.', atualizado_em = NOW()
+WHERE chave = 'servico.3.descricao' AND valor = 'Apresente seu imóvel para venda ou locação e entenda como funciona o atendimento.';
+
+UPDATE conteudo_site SET valor = 'Solicite uma avaliação profissional de imóveis urbanos ou rurais, conforme suas características e finalidade.', atualizado_em = NOW()
+WHERE chave = 'servico.4.descricao' AND valor = 'Solicite uma análise profissional considerando localização, características e finalidade.';
+
+UPDATE conteudo_site SET valor = 'Entendo o momento, as prioridades e os planos de cada pessoa para encontrar caminhos possíveis — seja para comprar, alugar, anunciar ou avaliar imóveis urbanos e rurais.', atualizado_em = NOW()
+WHERE chave = 'sobre.lead' AND valor = 'Entendo o momento, as prioridades e os planos de cada pessoa para encontrar caminhos possíveis — seja para comprar, alugar, anunciar ou avaliar um imóvel.';
+
+UPDATE conteudo_site SET valor = 'Bacharel em Direito e correspondente jurídica, atuo como corretora e avaliadora de imóveis com atendimento atento, responsável e personalizado. Cada negociação e cada avaliação recebe uma análise própria, respeitando as características do imóvel e as necessidades do cliente.', atualizado_em = NOW()
+WHERE chave = 'sobre.texto' AND valor ILIKE '%advogad%';
+
+DELETE FROM imoveis
+WHERE codigo IN ('D-101', 'D-202', 'D-303');
