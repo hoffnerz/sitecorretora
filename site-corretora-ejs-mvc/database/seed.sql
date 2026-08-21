@@ -1,6 +1,9 @@
 INSERT INTO configuracao_site (id, nome_profissional, creci, cnai, whatsapp, email, regiao_atuacao)
-VALUES (1, 'Monique Bento', '14.611', '51.974', NULL, 'monique_bento_@hotmail.com', 'Mato Grosso do Sul')
+VALUES (1, 'Monique Bento', '14.611', '51.974', '5567992215029', 'monique_bento_@hotmail.com', 'Mato Grosso do Sul')
 ON CONFLICT (id) DO NOTHING;
+
+UPDATE configuracao_site SET whatsapp = '5567992215029', atualizado_em = NOW()
+WHERE id = 1;
 
 UPDATE configuracao_site SET nome_profissional = 'Monique Bento', atualizado_em = NOW()
 WHERE id = 1 AND nome_profissional = 'Corretora de Imóveis';

@@ -88,7 +88,7 @@ app.use(async (req, res, next) => {
         nome: config.nome_profissional || 'Monique Bento',
         creci: config.creci || '14.611',
         cnai: config.cnai || '51.974',
-        whatsapp: String(config.whatsapp || '').replace(/\D/g, ''),
+        whatsapp: String(config.whatsapp || '5567992215029').replace(/\D/g, ''),
         email: config.email || 'monique_bento_@hotmail.com',
         regiao: config.regiao_atuacao || 'Mato Grosso do Sul',
         fotoProfissional: config.foto_profissional || '/images/monique-bento.png'
